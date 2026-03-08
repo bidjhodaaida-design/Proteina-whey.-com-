@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100% Whey Protein Chocolate – EVOX | Ganhe Massa Muscular</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,900&family=Rajdhani:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #181818;
+      --red: #e0191b;
+      --red-dark: #a51010;
+      --yellow: #f5c800;
+      --yellow-light: #ffe566;
+      --white: #f5f5f5;
+      --gray: #aaaaaa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100svh;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 0 60px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 110%, rgba(224,25,27,0.30) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 80% 20%, rgba(245,200,0,0.08) 0%, transparent 60%),
+        linear-gradient(170deg, #1a0000 0%, #0a0a0a 55%, #0d0d0d 100%);
+    }
+
+    .hero-stripe {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--red), var(--yellow), var(--red));
+    }
+
+    .badge-top {
+      position: relative;
+      z-index: 2;
+      margin-top: 32px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero-headline {
+      position: relative;
+      z-index: 2;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.4rem, 9vw, 4.2rem);
+      line-height: 1.0;
+      text-align: center;
+      text-transform: uppercase;
+      padding: 18px 20px 0;
+      max-width: 600px;
+      animation: fadeDown 0.7s 0.1s ease both;
+    }
+
+    .hero-headline span {
+      color: var(--yellow);
+      display: block;
+      -webkit-text-stroke: 1px rgba(245,200,0,0.4);
+    }
+
+    .hero-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 1rem;
+      color: var(--gray);
+      text-align: center;
+      padding: 14px 24px 0;
+      max-width: 480px;
+      line-height: 1.6;
+      animation: fadeDown 0.7s 0.2s ease both;
+    }
+
+    .product-img-wrap {
+      position: relative;
+      z-index: 2;
+      margin: 28px 0 8px;
+      animation: floatUp 0.9s 0.3s ease both;
+    }
+
+    .product-img-wrap img {
+      width: min(260px, 70vw);
+      filter: drop-shadow(0 20px 60px rgba(224,25,27,0.5)) drop-shadow(0 0 30px rgba(245,200,0,0.15));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-stats {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 0 16px;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+
+    .stat-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(245,200,0,0.25);
+      border-radius: 50px;
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 80px;
+    }
+
+    .stat-pill strong {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .stat-pill span {
+      font-size: 0.65rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .btn-hero {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 28px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 18px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4);
+      animation: pulse-green 2s infinite, fadeUp 0.8s 0.6s ease both;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-hero:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 40px rgba(37,211,102,0.55);
+    }
+
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 8px 32px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0); }
+    }
+
+    .btn-hero svg { width: 24px; height: 24px; }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 60px 20px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 7vw, 3rem);
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--yellow);
+    }
+
+    /* ─── PROBLEM ─── */
+    .problem-section {
+      background: var(--dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .problem-section > * { max-width: 620px; margin-left: auto; margin-right: auto; }
+
+    .problem-card {
+      background: linear-gradient(135deg, rgba(224,25,27,0.12), rgba(224,25,27,0.04));
+      border: 1px solid rgba(224,25,27,0.3);
+      border-radius: 16px;
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-card::before {
+      content: '!';
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 120px;
+      font-weight: 900;
+      color: rgba(224,25,27,0.06);
+      line-height: 1;
+    }
+
+    .problem-card p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: #ccc;
+      position: relative;
+      z-index: 1;
+    }
+
+    .problem-card p strong {
+      color: var(--white);
+    }
+
+    /* ─── SOLUTION ─── */
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .sol-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .sol-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245,200,0,0.3);
+    }
+
+    .sol-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--yellow));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .sol-card:hover::after { opacity: 1; }
+
+    .sol-icon {
+      font-size: 1.8rem;
+    }
+
+    .sol-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .sol-card p {
+      font-size: 0.82rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* ─── BENEFITS ─── */
+    .benefits-section {
+      background: linear-gradient(180deg, #0a0a0a 0%, #0f0000 50%, #0a0a0a 100%);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .benefit-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-left: 3px solid var(--yellow);
+      border-radius: 12px;
+      padding: 18px 18px;
+      transition: transform 0.2s;
+    }
+
+    .benefit-row:hover { transform: translateX(6px); }
+
+    .benefit-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .benefit-text h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .benefit-text p {
+      font-size: 0.85rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* ─── WHO IT'S FOR ─── */
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .who-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .who-card:hover {
+      transform: scale(1.04);
+      background: rgba(245,200,0,0.05);
+    }
+
+    .who-card .who-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+
+    .who-card span {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+
+    /* ─── OFFER ─── */
+    .offer-section {
+      background: var(--dark);
+    }
+
+    .offer-box {
+      background: linear-gradient(135deg, #1a0000, #180000);
+      border: 2px solid var(--red);
+      border-radius: 20px;
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(224,25,27,0.2);
+    }
+
+    .offer-box::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224,25,27,0.15), transparent 70%);
+    }
+
+    .offer-tag {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      padding: 5px 16px;
+      border-radius: 50px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .offer-product-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .offer-weight {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 28px;
+    }
+
+    .price-old {
+      font-size: 1.1rem;
+      color: var(--gray);
+      text-decoration: line-through;
+    }
+
+    .price-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+
+    .price-new {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 14vw, 5rem);
+      color: var(--yellow);
+      line-height: 1;
+      text-shadow: 0 0 30px rgba(245,200,0,0.4);
+      animation: glow-price 2.5s ease-in-out infinite;
+    }
+
+    @keyframes glow-price {
+      0%, 100% { text-shadow: 0 0 30px rgba(245,200,0,0.4); }
+      50% { text-shadow: 0 0 50px rgba(245,200,0,0.8), 0 0 80px rgba(245,200,0,0.3); }
+    }
+
+    .price-currency {
+      font-size: 40%;
+      vertical-align: top;
+      margin-top: 14px;
+      display: inline-block;
+    }
+
+    .savings-badge {
+      display: inline-block;
+      background: rgba(245,200,0,0.15);
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-top: 10px;
+    }
+
+    /* ─── DELIVERY ─── */
+    .delivery-box {
+      background: rgba(37,211,102,0.07);
+      border: 1px solid rgba(37,211,102,0.3);
+      border-radius: 14px;
+      padding: 20px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .delivery-icon { font-size: 2.2rem; flex-shrink: 0; }
+
+    .delivery-box h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #4ade80;
+      margin-bottom: 4px;
+    }
+
+    .delivery-box p {
+      font-size: 0.88rem;
+      color: var(--gray);
+    }
+
+    /* ─── URGENCY ─── */
+    .urgency-bar {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      padding: 20px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .urgency-bar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+      animation: shimmer 2.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+
+    .urgency-bar p {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── FINAL CTA ─── */
+    .final-cta {
+      background: var(--dark);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn-final {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 22px 36px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 10px 40px rgba(37,211,102,0.4);
+      animation: pulse-green 2s infinite;
+      transition: transform 0.2s;
+      margin: 0 auto;
+    }
+
+    .btn-final:hover { transform: scale(1.04); }
+
+    .btn-final svg { width: 28px; height: 28px; }
+
+    .contact-info {
+      margin-top: 20px;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .contact-info strong {
+      color: var(--white);
+      font-size: 1.1rem;
+      display: block;
+      margin-top: 4px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: #080808;
+      text-align: center;
+      padding: 24px 20px;
+      font-size: 0.75rem;
+      color: #555;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── STICKY CTA BAR ─── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 12px 16px;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(37,211,102,0.3);
+      transform: translateY(100%);
+      transition: transform 0.35s ease;
+    }
+
+    .sticky-cta.show { transform: translateY(0); }
+
+    .sticky-cta a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .sticky-cta svg { width: 20px; height: 20px; }
+
+    /* ─── DIVIDER ─── */
+    .divider {
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--yellow));
+      border-radius: 2px;
+      margin: 16px 0 24px;
+    }
+
+    /* ─── PRODUCT SHOWCASE ─── */
+    .product-showcase {
+      position: relative;
+      z-index: 2;
+      margin: 20px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(340px, 88vw);
+    }
+
+    .showcase-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(224,25,27,0.35) 0%, rgba(245,200,0,0.12) 40%, transparent 70%);
+      pointer-events: none;
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.7; transform: translate(-50%,-50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%,-50%) scale(1.15); }
+    }
+
+    .showcase-ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 290px; height: 290px;
+      border-radius: 50%;
+      border: 1px solid rgba(245,200,0,0.2);
+      pointer-events: none;
+      animation: ring-spin 8s linear infinite;
+    }
+
+    .showcase-ring::before {
+      content: '';
+      position: absolute;
+      top: -3px; left: 50%;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      transform: translateX(-50%);
+    }
+
+    @keyframes ring-spin {
+      from { transform: translate(-50%,-50%) rotate(0deg); }
+      to { transform: translate(-50%,-50%) rotate(360deg); }
+    }
+
+    .showcase-labels {
+      display: flex;
+      gap: 8px;
+      margin-top: 0px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sh-label {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    .sh-hot {
+      background: rgba(224,25,27,0.2);
+      border-color: rgba(224,25,27,0.5);
+      color: #ff6b6b;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- STICKY CTA BAR -->
+<div class="sticky-cta" id="stickyCta">
+  <a href="https://wa.me/258862979911" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Comprar Agora – 2.900 MZN
+  </a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+
+  <div class="badge-top">🔥 Oferta por tempo limitado</div>
+
+  <h1 class="hero-headline">
+    Ganhe Massa Muscular<br>
+    <span>Mais Rápido</span>
+    com Whey Protein
+  </h1>
+
+  <p class="hero-sub">
+    A proteína ideal para quem quer mais força, recuperação rápida e melhores resultados na academia.
+  </p>
+
+  <div class="product-img-wrap">
+    <img src="data:image/webp;base64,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" alt="EVOX 100% Whey Protein Chocolate 454g" />
+    </div><!-- end product-img-wrap -->
+    <div class="showcase-labels">
+      <span class="sh-label">454g</span>
+      <span class="sh-label sh-hot">🔥 Promoção</span>
+      <span class="sh-label">Chocolate</span>
+    </div>
+  </div><!-- end product-showcase -->
+
+  <p class="hero-sub">
+    A proteína ideal para quem quer mais força, recuperação rápida e melhores resultados na academia.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat-pill">
+      <strong>23g</strong>
+      <span>Proteína</span>
+    </div>
+    <div class="stat-pill">
+      <strong>14</strong>
+      <span>Doses</span>
+    </div>
+    <div class="stat-pill">
+      <strong>5g</strong>
+      <span>BCAAs</span>
+    </div>
+    <div class="stat-pill">
+      <strong>454g</strong>
+      <span>Peso</span>
+    </div>
+  </div>
+
+  <a class="btn-hero" href="https://wa.me/258862979911" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Comprar Agora no WhatsApp
+  </a>
+</section>
+
+<!-- PROBLEM -->
+<div class="problem-section" style="padding: 60px 20px;">
+  <div style="max-width:620px;margin:0 auto;">
+    <p class="section-label reveal">O Problema</p>
+    <h2 class="section-title reveal">Você treina muito<br>mas <em>não cresce?</em></h2>
+    <div class="divider reveal"></div>
+    <div class="problem-card reveal">
+      <p>
+        Muitas pessoas treinam durante meses e <strong>não conseguem ganhar massa muscular</strong> porque o corpo não recebe proteína suficiente para construir músculo. Sem o aporte proteico adequado, o esforço na academia vai por água abaixo — o músculo <strong>não se reconstrói, não cresce e não fica mais forte.</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- SOLUTION -->
+<section>
+  <p class="section-label reveal">A Solução</p>
+  <h2 class="section-title reveal">Conheça o<br><em>100% Whey Protein</em></h2>
+  <div class="divider reveal"></div>
+  <p class="reveal" style="color:var(--gray);line-height:1.75;margin-bottom:8px;">
+    O <strong style="color:var(--white)">EVOX Advanced 100% Whey Protein Chocolate 454g</strong> foi desenvolvido com um sistema tri-whey de absorção rápida — combinando <em style="color:var(--yellow);font-style:normal;">isolado, hidrolisado e concentrado</em> — para que o seu corpo receba tudo que precisa para crescer.
+  </p>
+  <div class="solution-grid reveal">
+    <div class="sol-card">
+      <div class="sol-icon">💪</div>
+      <h3>Constrói Músculo</h3>
+      <p>Fornece os aminoácidos essenciais para síntese muscular máxima.</p>
+    </div>
+    <div class="sol-card">
+      <div class="sol-icon">⚡</div>
+      <h3>Recuperação Rápida</h3>
+      <p>Reduz a dor muscular e acelera a recuperação pós-treino.</p>
+    </div>
+    <div class="sol-card">
+      <div class="sol-icon">🏋️</div>
+      <h3>Mais Força</h3>
+      <p>Aumenta a performance e o desempenho em cada treino.</p>
+    </div>
+    <div class="sol-card">
+      <div class="sol-icon">🎯</div>
+      <h3>Resultados Reais</h3>
+      <p>Melhora visível na composição corporal em semanas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<div class="benefits-section" style="padding: 60px 20px;">
+  <div style="max-width:620px;margin:0 auto;">
+    <p class="section-label reveal">Benefícios</p>
+    <h2 class="section-title reveal">Por que escolher<br><em>este Whey?</em></h2>
+    <div class="divider reveal"></div>
+    <div class="benefits-list">
+      <div class="benefit-row reveal">
+        <div class="benefit-icon">🥇</div>
+        <div class="benefit-text">
+          <h4>Alta Concentração de Proteína</h4>
+          <p>23g de proteína por dose — uma das maiores concentrações do mercado para máximo ganho muscular.</p>
+        </div>
+      </div>
+      <div class="benefit-row reveal">
+        <div class="benefit-icon">🚀</div>
+        <div class="benefit-text">
+          <h4>Absorção Ultra-Rápida</h4>
+          <p>Sistema Tri-Whey com hidrolisado para absorção imediata e entrega rápida ao músculo.</p>
+        </div>
+      </div>
+      <div class="benefit-row reveal">
+        <div class="benefit-icon">⏱️</div>
+        <div class="benefit-text">
+          <h4>Ideal para Pré ou Pós-Treino</h4>
+          <p>Versátil e eficaz em qualquer momento da sua rotina de treinos.</p>
+        </div>
+      </div>
+      <div class="benefit-row reveal">
+        <div class="benefit-icon">🍫</div>
+        <div class="benefit-text">
+          <h4>Sabor Delicioso de Chocolate</h4>
+          <p>Textura cremosa e sabor irresistível — o suplemento que você vai querer tomar todos os dias.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO IT'S FOR -->
+<section>
+  <p class="section-label reveal">Para Quem É</p>
+  <h2 class="section-title reveal">Este produto é<br><em>para você</em> se...</h2>
+  <div class="divider reveal"></div>
+  <div class="who-grid reveal">
+    <div class="who-card">
+      <span class="who-icon">🏋️‍♂️</span>
+      <span>Frequenta Academia</span>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">🏃‍♀️</span>
+      <span>É Atleta</span>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">💪</span>
+      <span>Quer Ganhar Músculo</span>
+    </div>
+    <div class="who-card">
+      <span class="who-icon">📈</span>
+      <span>Quer Melhorar Performance</span>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<div class="offer-section" style="padding: 60px 20px;">
+  <div style="max-width:620px;margin:0 auto;">
+    <p class="section-label reveal">Oferta Especial</p>
+    <h2 class="section-title reveal"><em>Promoção</em><br>por tempo limitado</h2>
+    <div class="divider reveal"></div>
+    <div class="offer-box reveal">
+      <div class="offer-tag">🔥 Promoção Especial</div>
+      <div class="offer-product-name">100% Whey Protein</div>
+      <div class="offer-weight">Sabor Chocolate — 454g | 14 Doses</div>
+      <div class="price-label">Preço normal</div>
+      <div class="price-old">3.300 MZN</div>
+      <div class="price-label" style="margin-top:16px;color:var(--yellow);">Preço promocional</div>
+      <div class="price-new"><span class="price-currency">MZN</span> 2.900</div>
+      <div class="savings-badge">💰 Poupa 400 MZN</div>
+
+      <div class="delivery-box" style="margin-top:28px;">
+        <div class="delivery-icon">🚚</div>
+        <div>
+          <h4>Entrega Disponível</h4>
+          <p>Fazemos entrega em <strong style="color:#fff;">Maputo e Matola</strong>. Encomende pelo WhatsApp!</p>
+        </div>
+      </div>
+
+      <a class="btn-hero" href="https://wa.me/258862979911" target="_blank" style="margin:28px auto 0;width:100%;max-width:380px;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quero Comprar Agora
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- URGENCY BAR -->
+<div class="urgency-bar">
+  <p>⚠️ Estoque limitado — promoção válida enquanto durarem os potes disponíveis</p>
+</div>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <p class="section-label reveal" style="justify-content:center;">Último passo</p>
+  <h2 class="section-title reveal" style="text-align:center;">Pronto para<br><em>transformar</em> seu corpo?</h2>
+  <div class="divider reveal" style="margin:16px auto 32px;"></div>
+
+  <a class="btn-final reveal" href="https://wa.me/258862979911" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Pedir Agora pelo WhatsApp
+  </a>
+
+  <div class="contact-info reveal">
+    Ou fale directamente connosco:
+    <strong>📞 862 979 911</strong>
+  </div>
+
+  <p class="reveal" style="margin-top:20px;font-size:0.8rem;color:#555;">
+    🚚 Entrega em Maputo e Matola &nbsp;·&nbsp; 🔒 Compra segura via WhatsApp
+  </p>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>© 2025 EVOX Whey Protein Moçambique. Todos os direitos reservados.</p>
+  <p style="margin-top:6px;">Entrega disponível em Maputo e Matola · WhatsApp: 862 979 911</p>
+</div>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Sticky CTA bar
+  const sticky = document.getElementById('stickyCta');
+  window.addEventListener('scroll', () => {
+    sticky.classList.toggle('show', window.scrollY > 400);
+  });
+</script>
+
+</body>
+</html>
